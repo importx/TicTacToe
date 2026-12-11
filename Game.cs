@@ -20,6 +20,7 @@ using System.Collections.Generic;
 class Game
 {
     private static GameInfo gameInfo = new GameInfo();
+    private static DrawBoard gameBoard = new DrawBoard(gameInfo.BoardSize[0], gameInfo.BoardSize[1]);
     private static bool isPlaying = true;
     private static Player playerOne = new Player("X");
     private static Player playerTwo = new Player("O");
@@ -31,7 +32,7 @@ class Game
         requestRules(gameInfo);
         do
         { 
-            drawBoard();
+            gameBoard.DisplayBoard(playerOne, playerTwo);
             playGame(); //TODO: Break this into selectTile() and checkWinCondition() methods
         } while (isPlaying);
     }

@@ -11,6 +11,7 @@ public class GameInfo
             "If all nine spaces are filled and no player has won, the game ends in a draw.\n" +
             "To make a move, enter the coordinates of the tile you want to place your marker on (e.g., '00' for the top-left corner).\n" +
             "Let's start the game!";
+    public List<int> BoardSize { get; } = new List<int> { 3, 3 }; // Default board size is 3x3}
 
     public string GetGreeting()
     {
