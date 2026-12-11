@@ -43,20 +43,15 @@ class Game
         {
             greetPlayer();
             drawBoard();
-            playGame();
+            playGame(); //TODO: Break this into selectTile() and checkWinCondition() methods
         } while (isPlaying);
     }
 
     // Greets the player and explains the rules of the game
-    static void greetPlayer()
+    static void greetPlayer()  //Logically two parts, greeting and rules.
     {
         Console.WriteLine("Welcome to Tic Tac Toe!");
-        Console.WriteLine("The game is played on a 3x3 grid.");
-        Console.WriteLine("Players take turns placing their marker (X or O) on the grid.");
-        Console.WriteLine("The first player to get three of their markers in a row (horizontally, vertically, or diagonally) wins!");
-        Console.WriteLine("If all nine spaces are filled and no player has won, the game ends in a draw.");
-        Console.WriteLine("To make a move, enter the coordinates of the tile you want to place your marker on (e.g., '00' for the top-left corner).");
-        Console.WriteLine("Let's start the game!");
+
     }
 
     // Draws the game board and displays the current state of the game
