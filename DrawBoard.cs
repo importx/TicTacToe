@@ -10,7 +10,7 @@ public class DrawBoard
     {
         Rows = rows;
         Columns = columns; 
-    }	
+    }
 
     public void DisplayBoard(Player playerOne, Player playerTwo)
     {// Draws the game board and displays the current state of the game
@@ -26,6 +26,7 @@ public class DrawBoard
                 Console.WriteLine();
             }
         }
+    }
 
     private void DrawTile(int row, int column, Player playerOne, Player playerTwo)
     {// Assigns the appropriate marker (X or O) to each tile based on the players' moves and displays the current state of the game board.

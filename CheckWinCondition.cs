@@ -2,8 +2,8 @@
 
 public class CheckWinCondition
 {
-	public bool CheckWin(Player player, GameInfo gameInfo)
-	{
+    public bool CheckWin(Player player, GameInfo gameInfo)
+    {
         // Checks if the current player has met any of the winning conditions defined in the GameInfo class.
         // INPUT: Player object to check Tiles against winCon array in GameInfo class.
         // OUTPUT: Returns true if the player has won, false otherwise.
@@ -21,3 +21,6 @@ public class CheckWinCondition
         }
         return false;
     }
+}
+
+
