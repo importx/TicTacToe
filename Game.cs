@@ -19,39 +19,51 @@ using System.Collections.Generic;
  */
 class Game
 {
+    private static GameInfo gameInfo = new GameInfo();
     private static bool isPlaying = true;
-    private static List<string> validTileCoordinates = new List<string> { "00", "01", "02", "10", "11", "12", "20", "21", "22" };
-    private static string[,] winCon = new string[8, 3]
-    {
-        { "00", "01", "02" },
-        { "10", "11", "12" },
-        { "20", "21", "22" },
-        { "00", "10", "20" },
-        { "01", "11", "21" },
-        { "02", "12", "22" },
-        { "00", "11", "22" },
-        { "02", "11", "20" }
-
-    };
+   
     private static Player playerOne = new Player("X");
     private static Player playerTwo = new Player("O");
-
+    // MOVED wincon and validTileCoordinates to GameInfo.cs
 
     static void Main()
     {
+        greetPlayer(gameInfo);
+        requestRules(gameInfo);
         do
-        {
-            greetPlayer();
+        { 
             drawBoard();
             playGame(); //TODO: Break this into selectTile() and checkWinCondition() methods
         } while (isPlaying);
     }
-
-    // Greets the player and explains the rules of the game
-    static void greetPlayer()  //Logically two parts, greeting and rules.
-    {
-        Console.WriteLine("Welcome to Tic Tac Toe!");
-
+    static void greetPlayer(GameInfo gameInfo)
+    {// Display a greeting message to the player when the game starts.
+        Console.WriteLine(gameInfo.GetGreeting());
+    }
+    static void requestRules(GameInfo gameInfo)
+    {// Prompt the player to see if they want to view the rules of the game.
+        Console.WriteLine("Would you like to see the rules of the game? (y/n)");
+        string input = Console.ReadLine();
+        try
+        {
+            if (input.ToLower() == "y")
+            {
+                Console.WriteLine(gameInfo.GetRules());
+            }
+            else if (input.ToLower() == "n")
+            {
+                Console.WriteLine("Let's start the game!");
+            }
+            else
+            {
+                throw new Exception("Invalid input. Please enter 'y' or 'n'.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            requestRules(gameInfo);
+        }
     }
 
     // Draws the game board and displays the current state of the game
