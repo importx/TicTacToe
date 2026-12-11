@@ -52,11 +52,11 @@ class Game
         string input = Console.ReadLine();
         try
         {
-            if (input.ToLower() == "y")
+            if (input.Trim().ToLower() == "y")
             {
                 Console.WriteLine(gameInfo.GetRules());
             }
-            else if (input.ToLower() == "n")
+            else if (input.Trim().ToLower() == "n")
             {
                 Console.WriteLine("Let's start the game!");
             }
@@ -79,7 +79,7 @@ class Game
         Console.WriteLine($"Player O Score: Wins - {playerTwo.Score["wins"]}, Losses - {playerTwo.Score["losses"]}, Ties - {playerTwo.Score["ties"]}");
         Console.WriteLine("Do you want to play again? (y/n)");
         string input = Console.ReadLine();
-        if (input.ToLower() == "y")
+        if (input.Trim().ToLower() == "y")
         {
             isPlaying = true;
             gameTiles.Clear();
