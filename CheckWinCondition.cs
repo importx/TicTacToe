@@ -15,7 +15,6 @@ public class CheckWinCondition
                     player.Tiles.Contains(gameInfo.winCon[row, 2]))
                 {
                     Console.WriteLine($"{player.Name} wins!");
-                    player.Score["wins"]++;
                     return true;
                 }
             }

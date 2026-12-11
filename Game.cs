@@ -29,6 +29,8 @@ class Game
 
     static void Main()
     {
+        playerOne.Name = "Player X";
+        playerTwo.Name = "Player O";
         greetPlayer(gameInfo);
         requestRules(gameInfo);
         List<string> gameTiles = new List<string>(GameInfo.validTileCoordinates);
@@ -80,7 +82,8 @@ class Game
         if (input.ToLower() == "y")
         {
             isPlaying = true;
-            gameTiles = new List<string>(GameInfo.validTileCoordinates);
+            gameTiles.Clear();
+            gameTiles.AddRange(GameInfo.validTileCoordinates);
             playerOne.Tiles.Clear();
             playerTwo.Tiles.Clear();
         }

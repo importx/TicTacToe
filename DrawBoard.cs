@@ -22,10 +22,10 @@ public class DrawBoard
                 {
                     DrawTile(i, j, playerOne, playerTwo);
                 }
-
-                Console.WriteLine();
             }
+            Console.WriteLine(); // Move to the next line after each row is drawn.
         }
+        Console.WriteLine(); // Add a new line after the board is displayed.
     }
 
     private void DrawTile(int row, int column, Player playerOne, Player playerTwo)
