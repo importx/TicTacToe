@@ -10,13 +10,16 @@ public class CheckWinCondition
 
         foreach (var winCondition in gameInfo.winCon)
         {
-            if (player.Tiles.Contains(winCondition[0]) &&
-                player.Tiles.Contains(winCondition[1]) &&
-                player.Tiles.Contains(winCondition[2]))
+            for (int row = 0; row < gameInfo.winCon.GetLength(0); row++)
             {
-                Console.WriteLine($"{player.Name} wins!");
-                player.Score["wins"]++;
-                return true;
+                if (player.Tiles.Contains(winCondition[row, 0]) &&
+                    player.Tiles.Contains(winCondition[row, 1]) &&
+                    player.Tiles.Contains(winCondition[row, 2]))
+                {
+                    Console.WriteLine($"{player.Name} wins!");
+                    player.Score["wins"]++;
+                    return true;
+                }
             }
         }
         return false;
