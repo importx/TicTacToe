@@ -1,0 +1,22 @@
+﻿using System;
+
+public class CheckWinCondition
+{
+	public CheckWinCondition(Player player, GameInfo gameInfo)
+	{
+        // Checks if the current player has met any of the winning conditions defined in the GameInfo class.
+        // INPUT: Player object to check Tiles against winCon array in GameInfo class.
+        // OUTPUT: Returns true if the player has won, false otherwise.
+
+        foreach (var winCondition in gameInfo.winCon)
+        {
+            if (player.Tiles.Contains(winCondition[0]) &&
+                player.Tiles.Contains(winCondition[1]) &&
+                player.Tiles.Contains(winCondition[2]))
+            {
+                Console.WriteLine($"{player.Name} wins!");
+                player.Score["wins"]++;
+                return true;
+            }
+        }
+    }

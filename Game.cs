@@ -33,7 +33,7 @@ class Game
         do
         { 
             gameBoard.DisplayBoard(playerOne, playerTwo);
-            playGame(); //TODO: Break this into selectTile() and checkWinCondition() methods
+            selectTile(playerOne, playerTwo); //TODO: Break this into selectTile() and checkWinCondition() methods
         } while (isPlaying);
     }
     static void greetPlayer(GameInfo gameInfo)
@@ -66,32 +66,6 @@ class Game
         }
     }
 
-    // Draws the game board and displays the current state of the game
-    static void drawBoard()
-    {
-        Console.WriteLine("Current Board State:");
-        for (int i = 0; i < 3; i++)
-        {
-            for (int j = 0; j < 3; j++)
-            {
-                string tile = $"{i}{j}";
-                if (playerOne.Tiles.Contains(tile))
-                {
-                    Console.Write("[X]");
-                }
-                else if (playerTwo.Tiles.Contains(tile))
-                {
-                    Console.Write("[O]");
-                }
-                else
-                {
-                    Console.Write("[ ]");
-                }
-            }
-            Console.WriteLine();
-        }
-    }
-
     // Checks if players want to continue playing after a game ends.
     static void checkContinuePlaying()
     {
@@ -112,7 +86,29 @@ class Game
             Console.WriteLine("Thanks for playing!");
         }
     }
-
+    // Selects a tile for the current player and checks for winning conditions or a draw.
+    static void selectTile(Player playerOne, Player playerTwo)
+    {
+        if (playerOne.Tiles.Count == playerTwo.Tiles.Count)
+        {
+            Console.WriteLine("Player X, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
+            string xMove = Console.ReadLine();
+            if (validTileCoordinates.Contains(xMove))
+            {
+                validTileCoordinates.Remove(xMove);
+            }
+        }
+        else
+        {
+            Console.WriteLine("Player O, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
+            string oMove = Console.ReadLine();
+            if (validTileCoordinates.Contains(oMove))
+            {
+                validTileCoordinates.Remove(oMove);
+                playerTwo.Tiles.Add(oMove);
+            }
+        }
+    }
     // Starts the game loop and handles player turns
     static void playGame()
     {
