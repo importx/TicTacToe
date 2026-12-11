@@ -33,8 +33,8 @@ class Game
         { "02", "11", "20" }
 
     };
-    private static Player pX = new Player("X");
-    private static Player pO = new Player("O");
+    private static Player playerOne = new Player("X");
+    private static Player playerTwo = new Player("O");
 
 
     static void Main()
@@ -68,11 +68,11 @@ class Game
             for (int j = 0; j < 3; j++)
             {
                 string tile = $"{i}{j}";
-                if (pX.Tiles.Contains(tile))
+                if (playerOne.Tiles.Contains(tile))
                 {
                     Console.Write("[X]");
                 }
-                else if (pO.Tiles.Contains(tile))
+                else if (playerTwo.Tiles.Contains(tile))
                 {
                     Console.Write("[O]");
                 }
@@ -88,16 +88,16 @@ class Game
     // Checks if players want to continue playing after a game ends.
     static void checkContinuePlaying()
     {
-        Console.WriteLine($"Player X Score: Wins - {pX.Score["wins"]}, Losses - {pX.Score["losses"]}, Ties - {pX.Score["ties"]}");
-        Console.WriteLine($"Player O Score: Wins - {pO.Score["wins"]}, Losses - {pO.Score["losses"]}, Ties - {pO.Score["ties"]}");
+        Console.WriteLine($"Player X Score: Wins - {playerOne.Score["wins"]}, Losses - {playerOne.Score["losses"]}, Ties - {playerOne.Score["ties"]}");
+        Console.WriteLine($"Player O Score: Wins - {playerTwo.Score["wins"]}, Losses - {playerTwo.Score["losses"]}, Ties - {playerTwo.Score["ties"]}");
         Console.WriteLine("Do you want to play again? (y/n)");
         string input = Console.ReadLine();
         if (input.ToLower() == "y")
         {
             isPlaying = true;
             validTileCoordinates = new List<string> { "00", "01", "02", "10", "11", "12", "20", "21", "22" };
-            pX.Tiles.Clear();
-            pO.Tiles.Clear();
+            playerOne.Tiles.Clear();
+            playerTwo.Tiles.Clear();
         }
         else
         {
@@ -109,19 +109,19 @@ class Game
     // Starts the game loop and handles player turns
     static void playGame()
     {
-        pX.Active = true;
-        pO.Active = false;
+        playerOne.Active = true;
+        playerTwo.Active = false;
         while (isPlaying)
         {
             // Player X's turn
-            if (pX.Active)
+            if (playerOne.Active)
             {
                 Console.WriteLine("Player X, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
                 string xMove = Console.ReadLine();
                 if (validTileCoordinates.Contains(xMove))
                 {
                     validTileCoordinates.Remove(xMove);
-                    pX.Tiles.Add(xMove);
+                    playerOne.Tiles.Add(xMove);
                     drawBoard();
                     if (checkWinCondition("X"))
                     {
@@ -133,8 +133,8 @@ class Game
                     else if (validTileCoordinates.Count == 0)
                     {
                         Console.WriteLine("The game ends in a draw!");
-                        pX.Score["ties"]++;
-                        pO.Score["ties"]++;
+                        playerOne.Score["ties"]++;
+                        playerTwo.Score["ties"]++;
                         checkContinuePlaying();
                         break;
                     }
@@ -146,9 +146,9 @@ class Game
                     continue;
                 }
             }
-            pX.Active = false;
-            pO.Active = true;
-            if (pO.Active)
+            playerOne.Active = false;
+            playerTwo.Active = true;
+            if (playerTwo.Active)
             {
                 // Player O's turn
                 Console.WriteLine("Player O, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
@@ -156,7 +156,7 @@ class Game
                 if (validTileCoordinates.Contains(oMove))
                 {
                     validTileCoordinates.Remove(oMove);
-                    pO.Tiles.Add(oMove);
+                    playerTwo.Tiles.Add(oMove);
                     drawBoard();
                     if (checkWinCondition("O"))
                     {
@@ -167,8 +167,8 @@ class Game
                     else if (validTileCoordinates.Count == 0)
                     {
                         Console.WriteLine("The game ends in a draw!");
-                        pX.Score["ties"]++;
-                        pO.Score["ties"]++;
+                        playerOne.Score["ties"]++;
+                        playerTwo.Score["ties"]++;
                         checkContinuePlaying();
                         break;
                     }
@@ -181,8 +181,8 @@ class Game
                 }
 
             }
-            pX.Active = true;
-            pO.Active = false;
+            playerOne.Active = true;
+            playerTwo.Active = false;
             // Check for winning condition
             static bool checkWinCondition(string playerMarker)
             {
@@ -196,7 +196,7 @@ class Game
                         // Check each tile in this winning combination
                         for (int tile = 0; tile < winCon.GetLength(1); tile++)
                         {
-                            if (!pX.Tiles.Contains(winCon[win, tile]))
+                            if (!playerOne.Tiles.Contains(winCon[win, tile]))
                             {
                                 allTilesFound = false;
                                 break;
@@ -206,8 +206,8 @@ class Game
                         // All three tiles were found
                         if (allTilesFound)
                         {
-                            pX.Score["wins"]++;
-                            pO.Score["losses"]++;
+                            playerOne.Score["wins"]++;
+                            playerTwo.Score["losses"]++;
                             return true;
                         }
                     }
@@ -222,7 +222,7 @@ class Game
                         // Check each tile in this winning combination
                         for (int tile = 0; tile < winCon.GetLength(1); tile++)
                         {
-                            if (!pO.Tiles.Contains(winCon[win, tile]))
+                            if (!playerTwo.Tiles.Contains(winCon[win, tile]))
                             {
                                 allTilesFound = false;
                                 break;
@@ -232,8 +232,8 @@ class Game
                         // All three tiles were found
                         if (allTilesFound)
                         {
-                            pO.Score["wins"]++;
-                            pX.Score["losses"]++;
+                            playerTwo.Score["wins"]++;
+                            playerOne.Score["losses"]++;
                             return true;
                         }
                     }
