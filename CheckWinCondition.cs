@@ -8,13 +8,11 @@ public class CheckWinCondition
         // INPUT: Player object to check Tiles against winCon array in GameInfo class.
         // OUTPUT: Returns true if the player has won, false otherwise.
 
-        foreach (var winCondition in gameInfo.winCon)
-        {
             for (int row = 0; row < gameInfo.winCon.GetLength(0); row++)
             {
-                if (player.Tiles.Contains(winCondition[row, 0]) &&
-                    player.Tiles.Contains(winCondition[row, 1]) &&
-                    player.Tiles.Contains(winCondition[row, 2]))
+                if (player.Tiles.Contains(gameInfo.winCon[row, 0]) &&
+                    player.Tiles.Contains(gameInfo.winCon[row, 1]) &&
+                    player.Tiles.Contains(gameInfo.winCon[row, 2]))
                 {
                     Console.WriteLine($"{player.Name} wins!");
                     player.Score["wins"]++;
