@@ -113,14 +113,14 @@ class Game
                     currentPlayer.Score["wins"]++;
                     Player otherPlayer = currentPlayer == playerOne ? playerTwo : playerOne;
                     otherPlayer.Score["losses"]++;
-                    checkContinuePlaying();
+                    checkContinuePlaying(gameTiles);
                 }
                 else if (gameTiles.Count == 0)
                 {
                     Console.WriteLine("It's a draw!");
                     playerOne.Score["ties"]++;
                     playerTwo.Score["ties"]++;
-                    checkContinuePlaying();
+                    checkContinuePlaying(gameTiles);
                 }
                 else
                 {
