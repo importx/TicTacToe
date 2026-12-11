@@ -2,6 +2,7 @@
 
 public class Player
 {
+    // Represents a player in the game, including their modifiable marker (X or O), name, and the tiles they have selected during gameplay.
     public bool Active { get; set; }
     public string Marker { get; set; }
 

@@ -1,7 +1,7 @@
 ﻿using System;
 
 public class DrawBoard
-{
+{// Responsible for drawing the game board and displaying the current state of the game.
     private int Rows { get; set; }
     private int Columns { get; set; }
 
