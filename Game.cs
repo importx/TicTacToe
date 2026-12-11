@@ -24,17 +24,21 @@ class Game
     private static bool isPlaying = true;
     private static Player playerOne = new Player("X");
     private static Player playerTwo = new Player("O");
-    // MOVED wincon and validTileCoordinates to GameInfo.cs
+    private static CheckWinCondition checkWinConditionPlayerOne = new CheckWinCondition(playerOne, gameInfo);
+    private static CheckWinCondition checkWinConditionPlayerTwo = new CheckWinCondition(playerTwo, gameInfo);
+
 
     static void Main()
     {
         greetPlayer(gameInfo);
         requestRules(gameInfo);
+        static List<string> gameTiles = gameInfo.validTileCoordinates;
         do
         { 
             gameBoard.DisplayBoard(playerOne, playerTwo);
             selectTile(playerOne, playerTwo); //TODO: Break this into selectTile() and checkWinCondition() methods
-        } while (isPlaying);
+            
+        } while (!checkWinConditionPlayerOne.CheckWin() && !checkWinConditionPlayerTwo.CheckWin() && validTileCoordinates.Count > 0);
     }
     static void greetPlayer(GameInfo gameInfo)
     {// Display a greeting message to the player when the game starts.
