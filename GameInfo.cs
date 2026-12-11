@@ -22,7 +22,7 @@ public class GameInfo
         return GameRules;
     }
 
-    public static List<string> validTileCoordinates { get; } = { "00", "01", "02", "10", "11", "12", "20", "21", "22" };
+    public static List<string> validTileCoordinates { get; } = new () { "00", "01", "02", "10", "11", "12", "20", "21", "22" };
     public static string[,] winCon = new string[8, 3]
     {
         { "00", "01", "02" },

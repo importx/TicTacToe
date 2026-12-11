@@ -24,21 +24,21 @@ class Game
     private static bool isPlaying = true;
     private static Player playerOne = new Player("X");
     private static Player playerTwo = new Player("O");
-    private static CheckWinCondition checkWinConditionPlayerOne = new CheckWinCondition(playerOne, gameInfo);
-    private static CheckWinCondition checkWinConditionPlayerTwo = new CheckWinCondition(playerTwo, gameInfo);
+    private static CheckWinCondition winCheck = new CheckWinCondition();
 
 
     static void Main()
     {
         greetPlayer(gameInfo);
         requestRules(gameInfo);
-        static List<string> gameTiles = gameInfo.validTileCoordinates;
+        List<string> gameTiles = new List<string>(GameInfo.validTileCoordinates);
         do
         { 
-            gameBoard.DisplayBoard(playerOne, playerTwo);
-            selectTile(playerOne, playerTwo); //TODO: Break this into selectTile() and checkWinCondition() methods
-            
-        } while (!checkWinConditionPlayerOne.CheckWin() && !checkWinConditionPlayerTwo.CheckWin() && validTileCoordinates.Count > 0);
+            gameBoard.DisplayBoard(playerOne, playerTwo); // Draw the game board.
+            selectTile(playerOne, playerTwo, gameTiles); // Players select tiles and check for winning conditions or a draw.
+
+        } while (!winCheck.CheckWin(playerOne, gameInfo) && !winCheck.CheckWin(playerTwo, gameInfo) && gameTiles.Count > 0);
+        checkContinuePlaying(gameTiles);
     }
     static void greetPlayer(GameInfo gameInfo)
     {// Display a greeting message to the player when the game starts.
@@ -71,7 +71,7 @@ class Game
     }
 
     // Checks if players want to continue playing after a game ends.
-    static void checkContinuePlaying()
+    static void checkContinuePlaying(List<string> gameTiles)
     {
         Console.WriteLine($"Player X Score: Wins - {playerOne.Score["wins"]}, Losses - {playerOne.Score["losses"]}, Ties - {playerOne.Score["ties"]}");
         Console.WriteLine($"Player O Score: Wins - {playerTwo.Score["wins"]}, Losses - {playerTwo.Score["losses"]}, Ties - {playerTwo.Score["ties"]}");
@@ -80,7 +80,7 @@ class Game
         if (input.ToLower() == "y")
         {
             isPlaying = true;
-            validTileCoordinates = new List<string> { "00", "01", "02", "10", "11", "12", "20", "21", "22" };
+            gameTiles = new List<string>(GameInfo.validTileCoordinates);
             playerOne.Tiles.Clear();
             playerTwo.Tiles.Clear();
         }
@@ -91,162 +91,48 @@ class Game
         }
     }
     // Selects a tile for the current player and checks for winning conditions or a draw.
-    static void selectTile(Player playerOne, Player playerTwo)
-    {
-        if (playerOne.Tiles.Count == playerTwo.Tiles.Count)
+    static void selectTile(Player playerOne, Player playerTwo, List<string> gameTiles)
+    { // INPUT: Player objects to check Tile Count against the other player's Tile Count to determine turn order.
+        // OUTPUT: Returns true if the player has won, false otherwise.
+        Player currentPlayer = playerOne.Tiles.Count <= playerTwo.Tiles.Count ? playerOne : playerTwo;
+        Console.WriteLine($"{currentPlayer.Name}'s turn. Please select a tile (e.g., '00' for the top-left corner):");
+        string input = Console.ReadLine();
+        try
         {
-            Console.WriteLine("Player X, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
-            string xMove = Console.ReadLine();
-            if (validTileCoordinates.Contains(xMove))
+            if (!gameTiles.Contains(input))
             {
-                validTileCoordinates.Remove(xMove);
+                throw new Exception("Invalid tile coordinate. Please enter a valid coordinate." + "\nCurrent valid coordinates: " + string.Join(", ", gameTiles));
             }
-        }
-        else
-        {
-            Console.WriteLine("Player O, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
-            string oMove = Console.ReadLine();
-            if (validTileCoordinates.Contains(oMove))
+            else
             {
-                validTileCoordinates.Remove(oMove);
-                playerTwo.Tiles.Add(oMove);
-            }
-        }
-    }
-    // Starts the game loop and handles player turns
-    static void playGame()
-    {
-        playerOne.Active = true;
-        playerTwo.Active = false;
-        while (isPlaying)
-        {
-            // Player X's turn
-            if (playerOne.Active)
-            {
-                Console.WriteLine("Player X, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
-                string xMove = Console.ReadLine();
-                if (validTileCoordinates.Contains(xMove))
+                currentPlayer.AddTile(input);
+                gameTiles.Remove(input);
+                gameBoard.DisplayBoard(playerOne, playerTwo);
+                if (winCheck.CheckWin(currentPlayer, gameInfo))
                 {
-                    validTileCoordinates.Remove(xMove);
-                    playerOne.Tiles.Add(xMove);
-                    drawBoard();
-                    if (checkWinCondition("X"))
-                    {
-                        Console.WriteLine("Player X wins!");
-                        checkContinuePlaying();
-                        break;
-                    }
-
-                    else if (validTileCoordinates.Count == 0)
-                    {
-                        Console.WriteLine("The game ends in a draw!");
-                        playerOne.Score["ties"]++;
-                        playerTwo.Score["ties"]++;
-                        checkContinuePlaying();
-                        break;
-                    }
+                    currentPlayer.Score["wins"]++;
+                    Player otherPlayer = currentPlayer == playerOne ? playerTwo : playerOne;
+                    otherPlayer.Score["losses"]++;
+                    checkContinuePlaying();
+                }
+                else if (gameTiles.Count == 0)
+                {
+                    Console.WriteLine("It's a draw!");
+                    playerOne.Score["ties"]++;
+                    playerTwo.Score["ties"]++;
+                    checkContinuePlaying();
                 }
                 else
                 {
-                    Console.WriteLine("Invalid move. Please try again.");
-                    drawBoard();
-                    continue;
+                    selectTile(playerOne, playerTwo, gameTiles);
                 }
-            }
-            playerOne.Active = false;
-            playerTwo.Active = true;
-            if (playerTwo.Active)
-            {
-                // Player O's turn
-                Console.WriteLine("Player O, it's your turn. Enter the coordinates of the tile you want to place your marker on:");
-                string oMove = Console.ReadLine();
-                if (validTileCoordinates.Contains(oMove))
-                {
-                    validTileCoordinates.Remove(oMove);
-                    playerTwo.Tiles.Add(oMove);
-                    drawBoard();
-                    if (checkWinCondition("O"))
-                    {
-                        Console.WriteLine("Player O wins!");
-                        checkContinuePlaying();
-                        break;
-                    }
-                    else if (validTileCoordinates.Count == 0)
-                    {
-                        Console.WriteLine("The game ends in a draw!");
-                        playerOne.Score["ties"]++;
-                        playerTwo.Score["ties"]++;
-                        checkContinuePlaying();
-                        break;
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Invalid move. Please try again.");
-                    drawBoard();
-                    continue;
-                }
-
-            }
-            playerOne.Active = true;
-            playerTwo.Active = false;
-            // Check for winning condition
-            static bool checkWinCondition(string playerMarker)
-            {
-                if (playerMarker == "X")
-                {
-                    // Go through each winning combination
-                    for (int win = 0; win < winCon.GetLength(0); win++)
-                    {
-                        bool allTilesFound = true;
-
-                        // Check each tile in this winning combination
-                        for (int tile = 0; tile < winCon.GetLength(1); tile++)
-                        {
-                            if (!playerOne.Tiles.Contains(winCon[win, tile]))
-                            {
-                                allTilesFound = false;
-                                break;
-                            }
-                        }
-
-                        // All three tiles were found
-                        if (allTilesFound)
-                        {
-                            playerOne.Score["wins"]++;
-                            playerTwo.Score["losses"]++;
-                            return true;
-                        }
-                    }
-                }
-                else if (playerMarker == "O")
-                {
-                    // Go through each winning combination
-                    for (int win = 0; win < winCon.GetLength(0); win++)
-                    {
-                        bool allTilesFound = true;
-
-                        // Check each tile in this winning combination
-                        for (int tile = 0; tile < winCon.GetLength(1); tile++)
-                        {
-                            if (!playerTwo.Tiles.Contains(winCon[win, tile]))
-                            {
-                                allTilesFound = false;
-                                break;
-                            }
-                        }
-
-                        // All three tiles were found
-                        if (allTilesFound)
-                        {
-                            playerTwo.Score["wins"]++;
-                            playerOne.Score["losses"]++;
-                            return true;
-                        }
-                    }
-                }
-                return false;
             }
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            selectTile(playerOne, playerTwo, gameTiles);
+        }
+
     }
 }
