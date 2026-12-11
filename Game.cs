@@ -21,7 +21,6 @@ class Game
 {
     private static GameInfo gameInfo = new GameInfo();
     private static bool isPlaying = true;
-   
     private static Player playerOne = new Player("X");
     private static Player playerTwo = new Player("O");
     // MOVED wincon and validTileCoordinates to GameInfo.cs
