@@ -20,7 +20,6 @@ class Game
 {
     private static GameInfo gameInfo = new GameInfo();  // GameInfo class instance to access game information and rules.
     private static DrawBoard gameBoard = new DrawBoard(gameInfo.BoardSize[0], gameInfo.BoardSize[1]); // DrawBoard class instance to handle drawing the game board.
-    //private static bool isPlaying = true; // Flag to indicate if the game is still ongoing or if players want to continue playing after a game ends.
     private static Player playerOne = new Player("X"); // Player class instance for Player One with marker "X".
     private static Player playerTwo = new Player("O"); // Player class instance for Player Two with marker "O".
     private static CheckWinCondition winCheck = new CheckWinCondition(); // CheckWinCondition class instance to check for winning conditions.
@@ -89,7 +88,6 @@ class Game
         string input = Console.ReadLine();
         if (input.Trim().ToLower() == "y" || input.Trim().ToLower() == "yes")
         {
-            //isPlaying = true;
             gameTiles.Clear();
             gameTiles.AddRange(GameInfo.validTileCoordinates);
             playerOne.Tiles.Clear();
@@ -98,7 +96,6 @@ class Game
         }
         else
         {
-            //isPlaying = false;
             Console.WriteLine("Thanks for playing!");
         }
     }
