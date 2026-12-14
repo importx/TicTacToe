@@ -1,24 +1,33 @@
 ﻿using System;
 
-public class SelectTile
+public class SelectTile {
+    /*
+    * INPUT: Player objects to check Tile Count against the other player's Tile Count to determine turn order.
+    * OUTPUT: Returns true if the player has won, false otherwise.
+    * Method shall validate input and accept only valid tile coordinates from the gameTiles list.
+    * If the input is invalid, an exception will be thrown and the player will be prompted to enter a valid coordinate.
+    */
 
     static string CleanInput(string input)
     {
+        // INPUT: String
+        // OUTPUT: String
+        // Removes white spaces and commas
         return string.Concat(input
             .Where(c => !char.IsWhiteSpace(c) && c != ','));
     }
-    
-	public void SelectTile(Player playerOne, Player playerTwo, List<string> gameTiles)
+
+    public void Select(Player player, List<string> gameTiles)
 	{
         /*
-        * INPUT: Player objects to check Tile Count against the other player's Tile Count to determine turn order.
-        * OUTPUT: Returns true if the player has won, false otherwise.
-        * Method shall validate input and accept only valid tile coordinates from the gameTiles list.
-        * If the input is invalid, an exception will be thrown and the player will be prompted to enter a valid coordinate.
-        */
-        Player currentPlayer = playerOne.Tiles.Count <= playerTwo.Tiles.Count ? playerOne : playerTwo;
-        Console.WriteLine($"{currentPlayer.Name}'s turn. Please select a tile (e.g., '00' for the top-left corner):");
-        string input = Console.ReadLine() ?? ""
+         * INPUT: Player class object and a List of available tiles to pick from
+         * OUTPUT: The selected tile coordinate.
+         * Modifies the available tiles so that duplicate selection is not allowed.
+         */
+        // Handled by the Game class, which will call this method and pass in the current player and the list of available tiles.
+        //Player currentPlayer = playerOne.Tiles.Count <= playerTwo.Tiles.Count ? playerOne : playerTwo;
+        Console.WriteLine($"{player.Name}'s turn. Please select a tile (e.g., '00' for the top-left corner):");
+        string input = Console.ReadLine() ?? ""; // FIXED: Added semi-colon to the end of the line to terminate the statement correctly.
 
         input = CleanInput(input); // Remove any whitespace or commas from the input string.
 
@@ -30,34 +39,14 @@ public class SelectTile
             }
             else
             {
-                currentPlayer.AddTile(input);
+                player.AddTile(input);
                 gameTiles.Remove(input);
-                gameBoard.DisplayBoard(playerOne, playerTwo);
-                if (winCheck.CheckWin(currentPlayer, gameInfo))
-                {
-                    currentPlayer.Score["wins"]++;
-                    Player otherPlayer = currentPlayer == playerOne ? playerTwo : playerOne;
-                    otherPlayer.Score["losses"]++;
-                    checkContinuePlaying(gameTiles);
-                }
-                else if (gameTiles.Count == 0)
-                {
-                    Console.WriteLine("It's a draw!");
-                    playerOne.Score["ties"]++;
-                    playerTwo.Score["ties"]++;
-                    checkContinuePlaying(gameTiles);
-                }
-                else
-                {
-                    selectTile(playerOne, playerTwo, gameTiles);
-                }
             }
         }
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
-            selectTile(playerOne, playerTwo, gameTiles);
+            Select(player, gameTiles);
         }
-
     }
-}
+}   

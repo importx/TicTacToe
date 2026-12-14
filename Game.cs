@@ -18,14 +18,13 @@ using System.Collections.Generic;
  */
 class Game
 {
-    private static GameInfo gameInfo = new GameInfo();
-    private static DrawBoard gameBoard = new DrawBoard(gameInfo.BoardSize[0], gameInfo.BoardSize[1]);
-    // private static bool isPlaying = true; Removed as it was not being used in the code. 
-    private static Player playerOne = new Player("X");
-    private static Player playerTwo = new Player("O");
-    private static CheckWinCondition winCheck = new CheckWinCondition();
-
-
+    private static GameInfo gameInfo = new GameInfo();  // GameInfo class instance to access game information and rules.
+    private static DrawBoard gameBoard = new DrawBoard(gameInfo.BoardSize[0], gameInfo.BoardSize[1]); // DrawBoard class instance to handle drawing the game board.
+    private static bool isPlaying = true; // Flag to indicate if the game is still ongoing or if players want to continue playing after a game ends.
+    private static Player playerOne = new Player("X"); // Player class instance for Player One with marker "X".
+    private static Player playerTwo = new Player("O"); // Player class instance for Player Two with marker "O".
+    private static CheckWinCondition winCheck = new CheckWinCondition(); // CheckWinCondition class instance to check for winning conditions.
+    private static SelectTile selectTile = new SelectTile(); // SelectTile class instance to handle tile selection by players.
     static void Main()
     {
         playerOne.Name = "Player X";
@@ -33,12 +32,22 @@ class Game
         greetPlayer(gameInfo);
         requestRules(gameInfo);
         List<string> gameTiles = new List<string>(GameInfo.validTileCoordinates);
+        
         do
         {
             gameBoard.DisplayBoard(playerOne, playerTwo); // Draw the game board.
-            selectTile(playerOne, playerTwo, gameTiles); // Players select tiles and check for winning conditions or a draw.
+            Player currentPlayer = playerOne.Tiles.Count <= playerTwo.Tiles.Count ? playerOne : playerTwo; // Determine the current player based on the number of tiles selected.
+            selectTile.Select(currentPlayer, gameTiles); // Prompt the current player to select a tile.
 
-        } while (!winCheck.CheckWin(playerOne, gameInfo) && !winCheck.CheckWin(playerTwo, gameInfo) && gameTiles.Count > 0);
+        } while (!winCheck.CheckWin(playerOne, playerTwo, gameInfo) && !winCheck.CheckWin(playerTwo, playerOne, gameInfo) && gameTiles.Count > 0);
+        // Check for draw conditions after the game loop ends.
+        if (gameTiles.Count == 0 && !winCheck.CheckWin(playerOne, playerTwo, gameInfo) && !winCheck.CheckWin(playerTwo, playerOne, gameInfo))
+        {
+            Console.WriteLine("It's a draw!");
+            playerOne.Score["ties"]++;
+            playerTwo.Score["ties"]++;
+        }
+
         checkContinuePlaying(gameTiles);
     }
     static void greetPlayer(GameInfo gameInfo)
@@ -51,17 +60,17 @@ class Game
         string input = Console.ReadLine();
         try
         {
-            if (input.Trim().ToLower() == "y")
+            if (input.Trim().ToLower() == "y" || input.Trim().ToLower() == "yes")
             {
                 Console.WriteLine(gameInfo.GetRules());
             }
-            else if (input.Trim().ToLower() == "n")
+            else if (input.Trim().ToLower() == "n"  || input.Trim().ToLower() == "no")
             {
                 Console.WriteLine("Let's start the game!");
             }
             else
             {
-                throw new Exception("Invalid input. Please enter 'y' or 'n'.");
+                throw new Exception("Invalid input. Please enter either 'Y', 'y','N', or 'n'.");
             }
         }
         catch (Exception ex)
@@ -78,13 +87,14 @@ class Game
         Console.WriteLine($"Player O Score: Wins - {playerTwo.Score["wins"]}, Losses - {playerTwo.Score["losses"]}, Ties - {playerTwo.Score["ties"]}");
         Console.WriteLine("Do you want to play again? (y/n)");
         string input = Console.ReadLine();
-        if (input.Trim().ToLower() == "y")
+        if (input.Trim().ToLower() == "y" || input.Trim().ToLower() == "yes")
         {
             isPlaying = true;
             gameTiles.Clear();
             gameTiles.AddRange(GameInfo.validTileCoordinates);
             playerOne.Tiles.Clear();
             playerTwo.Tiles.Clear();
+            Main(); // Restart the game by calling Main() again.
         }
         else
         {
@@ -92,8 +102,4 @@ class Game
             Console.WriteLine("Thanks for playing!");
         }
     }
-    // Selects a tile for the current player and checks for winning conditions or a draw.
-
-    //Select tile being moved to a separate method to reduce complexity of the Main() method and improve readability.
-    
 }
