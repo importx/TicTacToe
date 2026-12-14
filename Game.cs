@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-/*
+﻿/*
 *	The game should be played by two players on at least a 3x3 grid.
 *	    Drawn by drawBoard() method
 *	Players should be able to place their respective marker of X or O on a given tile, taking turns making moves.
@@ -35,7 +32,7 @@ class Game
         requestRules(gameInfo);
         List<string> gameTiles = new List<string>(GameInfo.validTileCoordinates);
         do
-        { 
+        {
             gameBoard.DisplayBoard(playerOne, playerTwo); // Draw the game board.
             selectTile(playerOne, playerTwo, gameTiles); // Players select tiles and check for winning conditions or a draw.
 
