@@ -20,7 +20,7 @@ class Game
 {
     private static GameInfo gameInfo = new GameInfo();
     private static DrawBoard gameBoard = new DrawBoard(gameInfo.BoardSize[0], gameInfo.BoardSize[1]);
-    private static bool isPlaying = true;
+    // private static bool isPlaying = true; Removed as it was not being used in the code. 
     private static Player playerOne = new Player("X");
     private static Player playerTwo = new Player("O");
     private static CheckWinCondition winCheck = new CheckWinCondition();
@@ -93,48 +93,7 @@ class Game
         }
     }
     // Selects a tile for the current player and checks for winning conditions or a draw.
-    static void selectTile(Player playerOne, Player playerTwo, List<string> gameTiles)
-    { // INPUT: Player objects to check Tile Count against the other player's Tile Count to determine turn order.
-        // OUTPUT: Returns true if the player has won, false otherwise.
-        Player currentPlayer = playerOne.Tiles.Count <= playerTwo.Tiles.Count ? playerOne : playerTwo;
-        Console.WriteLine($"{currentPlayer.Name}'s turn. Please select a tile (e.g., '00' for the top-left corner):");
-        string input = Console.ReadLine();
-        try
-        {
-            if (!gameTiles.Contains(input))
-            {
-                throw new Exception("Invalid tile coordinate. Please enter a valid coordinate." + "\nCurrent valid coordinates: " + string.Join(", ", gameTiles));
-            }
-            else
-            {
-                currentPlayer.AddTile(input);
-                gameTiles.Remove(input);
-                gameBoard.DisplayBoard(playerOne, playerTwo);
-                if (winCheck.CheckWin(currentPlayer, gameInfo))
-                {
-                    currentPlayer.Score["wins"]++;
-                    Player otherPlayer = currentPlayer == playerOne ? playerTwo : playerOne;
-                    otherPlayer.Score["losses"]++;
-                    checkContinuePlaying(gameTiles);
-                }
-                else if (gameTiles.Count == 0)
-                {
-                    Console.WriteLine("It's a draw!");
-                    playerOne.Score["ties"]++;
-                    playerTwo.Score["ties"]++;
-                    checkContinuePlaying(gameTiles);
-                }
-                else
-                {
-                    selectTile(playerOne, playerTwo, gameTiles);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            selectTile(playerOne, playerTwo, gameTiles);
-        }
 
-    }
+    //Select tile being moved to a separate method to reduce complexity of the Main() method and improve readability.
+    
 }
